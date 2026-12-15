@@ -134,28 +134,88 @@ public class GestBank {
                 }
                 case 5: {
                     System.out.println("************* EFFECTUER UN VIREMENT *************");
-                    System.out.println("Entrer le code du compte à débiter : ");
-                    int code1 = clavier.nextInt();
-                    System.out.println("Entrer le code du compte à créditer : ");
-                    int code2 = clavier.nextInt();
                     System.out.println("Entrer le montant à virer : ");
                     montant = clavier.nextDouble();
-
+                    System.out.println("Entrer le code du compte à débiter : ");
+                    int codeDebiter = clavier.nextInt();
+                    System.out.println("Entrer le code du compte à créditer : ");
+                    int codeCrediter = clavier.nextInt();
+                    // Verification de l'existence des deux comptes
+                    Compte c1 = null;
+                    Compte c2 = null;
+                    for (Compte c : listcompte) {
+                        if (c.code == codeDebiter) {
+                            c1 = c;
+                        }
+                        if (c.code == codeCrediter) {
+                            c2 = c;
+                        }
+                    }
+                    if (c1 != null && c2 != null) {
+                        c1.virement(montant, c1, c2);
+                        System.out.println("Le virement de " + montant + " a été effectué avec succès !");
+                    }
+                    System.out.println("Le solde du compte débité est : " + c1.consultation());
                     break;
                 }
                 case 6: {
+                    System.out.println("************* EFFECTUER UNE MISE A JOUR *************");
+                    System.out.println("Entrer le code du compte : ");
+                    int code = clavier.nextInt();
+                    // Verification de l'existence du compte
+                    for (Compte c : listcompte) {
+                        if (c.code == code) {
+                            c.updatesolde();
+                            System.out.println("Mise à jour effectuée avec succès");
+                        }
+                    }
                     break;
                 }
                 case 7: {
+                    System.out.println("************* AFFICHER LA LISTE DES COMPTES *************");
+                    System.out.println("Code    Solde   Nom");
+                    // Parcours de la liste
+                    for (Compte c : listcompte) {
+                        //System.out.println("Code : " + c.code + " | Nom : " + c.nom + " | Solde : " + c.solde);
+                        System.out.println(c.code + "    " + c.solde + "     " + c.nom);
+                        System.out.println("-----------------------------------------------");
+                    }
                     break;
                 }
                 case 8: {
+                    System.out.println("************* CONSULTER LA LISTE DES OPERATIONS *************");
+                    System.out.println("Entrer le code du compte : ");
+                    int code = clavier.nextInt();
+                    // Parcours de la liste
+                    for (Compte c : listcompte) {
+                        if (c.code == code) {
+                            c.listeoperations();
+                        }
+                    }
                     break;
                 }
                 case 9: {
+                    System.out.println("************* CONSULTER LE TOTAL DES VERSEMENTS *************");
+                    System.out.println("Entrer le code du compte : ");
+                    int code = clavier.nextInt();
+                    // Parcours de la liste 
+                    for (Compte c : listcompte) {
+                        if (c.code == code) {
+                            System.out.println("Le montant total des versements est : " + c.totalversement());
+                        }
+                    }
                     break;
                 }
                 case 10: {
+                    System.out.println("************* CONSULTER LE TOTAL DES RETRAITS *************");
+                    System.out.println("Entrer le code du compte : ");
+                    int code = clavier.nextInt();
+                    // Parcours de la liste
+                    for (Compte c : listcompte) {
+                        if (c.code == code) {
+                            System.out.println("Le montant total des retraits est : " + c.totalretrait());
+                        }
+                    }
                     break;
                 }
                 case 11: {

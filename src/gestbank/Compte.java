@@ -61,7 +61,7 @@ public abstract class Compte {
     public abstract void updatesolde();
 
     //Implementation de la methode liste operation
-    public List<Operation> listop() {
+    public List<Operation> listeoperations() {
         return listoperation;
     }
 
