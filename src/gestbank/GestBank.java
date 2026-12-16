@@ -176,7 +176,6 @@ public class GestBank {
                     System.out.println("Code    Solde   Nom");
                     // Parcours de la liste
                     for (Compte c : listcompte) {
-                        //System.out.println("Code : " + c.code + " | Nom : " + c.nom + " | Solde : " + c.solde);
                         System.out.println(c.code + "    " + c.solde + "     " + c.nom);
                         System.out.println("-----------------------------------------------");
                     }
@@ -186,10 +185,14 @@ public class GestBank {
                     System.out.println("************* CONSULTER LA LISTE DES OPERATIONS *************");
                     System.out.println("Entrer le code du compte : ");
                     int code = clavier.nextInt();
+                    System.out.println("Type de operation    Date operation    Montant");
                     // Parcours de la liste
                     for (Compte c : listcompte) {
                         if (c.code == code) {
-                            c.listeoperations();
+                            for (Operation op : c.listeoperations()) {
+                                System.out.println(op.getType() + " " + op.getNumop() + "    " + op.getDateop() + "    " + op.getMontant());
+                                System.out.println("-------------------------------------------------------------------");
+                            }
                         }
                     }
                     break;
